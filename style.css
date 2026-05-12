@@ -1,0 +1,642 @@
+/* ========================================
+   Projeto de Vida — Style Sheet
+   ======================================== */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #1b2a4a;
+    --navy-light: #2c3e6b;
+    --navy-dark: #101b33;
+    --accent: #4a90d9;
+    --accent-light: #6fb3f2;
+    --gold: #f0c040;
+    --white: #ffffff;
+    --off-white: #f4f6fa;
+    --gray-100: #e8ecf1;
+    --gray-200: #cdd4de;
+    --gray-500: #7a8599;
+    --gray-700: #3d4a5c;
+    --success: #34c759;
+    --danger: #ff3b30;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(27, 42, 74, 0.10);
+    --shadow-lg: 0 8px 40px rgba(27, 42, 74, 0.15);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--navy);
+    background-color: var(--off-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Animations --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* --- Section Shared --- */
+.section__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.25rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--navy);
+}
+
+.section__desc {
+    text-align: center;
+    color: var(--gray-500);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+/* ========================================
+   Hero / Header
+   ======================================== */
+.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, var(--accent) 100%);
+    color: var(--white);
+    padding: 6rem 1.5rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(74,144,217,0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero__container {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+    animation: slideUp 0.8s ease-out;
+}
+
+.hero__subtitle {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    opacity: 0.9;
+    margin-bottom: 2.5rem;
+    animation: slideUp 0.8s ease-out 0.15s both;
+}
+
+.hero__cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.9rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: var(--transition);
+    animation: slideUp 0.8s ease-out 0.3s both;
+    box-shadow: 0 4px 16px rgba(240, 192, 64, 0.3);
+}
+
+.hero__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(240, 192, 64, 0.45);
+}
+
+/* ========================================
+   Cards / Pilares
+   ======================================== */
+.pilares {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.card {
+    background: var(--off-white);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover,
+.card.active {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+}
+
+.card__icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    transition: var(--transition);
+}
+
+.card:hover .card__icon,
+.card.active .card__icon {
+    transform: scale(1.15);
+}
+
+.card__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--navy);
+}
+
+.card__front {
+    color: var(--gray-500);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.card__back {
+    color: var(--navy);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+    margin-top: 0;
+}
+
+.card:hover .card__back,
+.card.active .card__back {
+    max-height: 300px;
+    opacity: 1;
+    margin-top: 1rem;
+}
+
+.card:hover .card__front,
+.card.active .card__front {
+    opacity: 0.5;
+}
+
+/* ========================================
+   Stepper / Processo
+   ======================================== */
+.processo {
+    padding: 5rem 0;
+    background: var(--off-white);
+}
+
+.stepper {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+}
+
+.stepper::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gray-200);
+    border-radius: 3px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.step__number {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: var(--transition);
+    box-shadow: 0 2px 10px rgba(27, 42, 74, 0.2);
+}
+
+.step.completed .step__number {
+    background: var(--success);
+    box-shadow: 0 2px 12px rgba(52, 199, 89, 0.3);
+}
+
+.step__content {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    flex: 1;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.step.completed .step__content {
+    border-left: 4px solid var(--success);
+}
+
+.step__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--navy);
+}
+
+.step__desc {
+    color: var(--gray-500);
+    font-size: 0.93rem;
+    margin-bottom: 1rem;
+}
+
+/* Custom Checkbox */
+.step__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    user-select: none;
+}
+
+.step__checkbox {
+    display: none;
+}
+
+.step__checkmark {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--gray-200);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    position: relative;
+}
+
+.step__checkmark::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    border: solid var(--white);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) scale(0);
+    transition: var(--transition);
+    position: absolute;
+    top: 2px;
+    left: 6px;
+}
+
+.step__checkbox:checked + .step__checkmark {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.step__checkbox:checked + .step__checkmark::after {
+    transform: rotate(45deg) scale(1);
+}
+
+/* Progress bar */
+.stepper__progress {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stepper__progress-bar {
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.stepper__progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--success));
+    border-radius: 8px;
+    transition: width 0.5s ease;
+}
+
+.stepper__progress-text {
+    color: var(--gray-500);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   Quadro de Sonhos
+   ======================================== */
+.sonhos {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+.sonhos__form {
+    display: flex;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+}
+
+.sonhos__input {
+    flex: 1;
+    padding: 0.9rem 1.25rem;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--navy);
+    transition: var(--transition);
+    outline: none;
+}
+
+.sonhos__input::placeholder {
+    color: var(--gray-500);
+}
+
+.sonhos__input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.12);
+}
+
+.sonhos__btn {
+    padding: 0.9rem 1.75rem;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.sonhos__btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(74, 144, 217, 0.3);
+}
+
+.sonhos__btn:active {
+    transform: translateY(0);
+}
+
+.sonhos__board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.sonhos__empty {
+    text-align: center;
+    color: var(--gray-500);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+}
+
+.sonhos__empty.hidden {
+    display: none;
+}
+
+/* Dream Card */
+.dream-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    position: relative;
+    animation: slideUp 0.4s ease-out;
+    transition: var(--transition);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+}
+
+.dream-card:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: var(--shadow-lg);
+}
+
+.dream-card__text {
+    font-size: 1rem;
+    line-height: 1.5;
+    flex: 1;
+    word-break: break-word;
+}
+
+.dream-card__delete {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 4px;
+    line-height: 1;
+}
+
+.dream-card__delete:hover {
+    color: var(--danger);
+    transform: scale(1.2);
+}
+
+.dream-card__number {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 0.75rem;
+    opacity: 0.35;
+    font-weight: 600;
+}
+
+/* Alternating card colors */
+.dream-card:nth-child(3n+2) {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--navy-light) 100%);
+}
+
+.dream-card:nth-child(3n+3) {
+    background: linear-gradient(135deg, #2c6e49 0%, #1b4332 100%);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    background: var(--navy-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.footer__text {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+}
+
+.footer__copy {
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding: 4rem 1.25rem 3.5rem;
+    }
+
+    .hero__title {
+        font-size: 2.25rem;
+    }
+
+    .hero__subtitle {
+        font-size: 1.05rem;
+    }
+
+    .section__title {
+        font-size: 1.75rem;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .card {
+        padding: 2rem 1.5rem;
+    }
+
+    .stepper::before {
+        left: 22px;
+    }
+
+    .step__number {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 1rem;
+    }
+
+    .step__content {
+        padding: 1.15rem;
+    }
+
+    .sonhos__form {
+        flex-direction: column;
+    }
+
+    .sonhos__btn {
+        width: 100%;
+    }
+
+    .sonhos__board {
+        grid-template-columns: 1fr;
+    }
+
+    .pilares,
+    .processo,
+    .sonhos {
+        padding: 3.5rem 0;
+    }
+}

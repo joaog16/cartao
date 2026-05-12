@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Vida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="hero">
+        <div class="hero__container">
+            <h1 class="hero__title">Projeto de Vida</h1>
+            <p class="hero__subtitle">Construa o futuro que você merece. Descubra seus pilares, trace suas metas e transforme sonhos em realidade.</p>
+            <a href="#pilares" class="hero__cta">Comece sua jornada</a>
+        </div>
+    </header>
+
+    <!-- Pilares / Cartões de Escolha -->
+    <section id="pilares" class="pilares">
+        <div class="section__container">
+            <h2 class="section__title fade-in">Os Três Pilares</h2>
+            <p class="section__desc fade-in">Cada grande projeto de vida se apoia em pilares fundamentais. Explore cada um deles.</p>
+
+            <div class="cards">
+                <div class="card fade-in" data-pillar="carreira">
+                    <div class="card__icon">&#128188;</div>
+                    <h3 class="card__title">Carreira</h3>
+                    <p class="card__front">Descubra sua vocação e construa uma trajetória profissional com propósito.</p>
+                    <p class="card__back">Invista em autoconhecimento, desenvolva habilidades técnicas e interpessoais, e busque oportunidades alinhadas aos seus valores. Uma carreira significativa é aquela que une paixão, talento e impacto.</p>
+                </div>
+
+                <div class="card fade-in" data-pillar="financas">
+                    <div class="card__icon">&#128176;</div>
+                    <h3 class="card__title">Finanças</h3>
+                    <p class="card__front">Aprenda a gerenciar seus recursos para conquistar liberdade financeira.</p>
+                    <p class="card__back">Crie um orçamento consciente, estabeleça uma reserva de emergência e invista no longo prazo. A educação financeira é a base para realizar seus sonhos sem comprometer sua tranquilidade.</p>
+                </div>
+
+                <div class="card fade-in" data-pillar="bem-estar">
+                    <div class="card__icon">&#127793;</div>
+                    <h3 class="card__title">Bem-estar</h3>
+                    <p class="card__front">Cuide do corpo e da mente para viver com equilíbrio e plenitude.</p>
+                    <p class="card__back">Pratique exercícios regularmente, cultive relacionamentos saudáveis e reserve tempo para o lazer. O bem-estar é o combustível que sustenta todas as outras áreas da sua vida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stepper / Processo -->
+    <section id="processo" class="processo">
+        <div class="section__container">
+            <h2 class="section__title fade-in">Vida Projetada: Passo a Passo</h2>
+            <p class="section__desc fade-in">Siga este caminho para transformar intenções em conquistas reais.</p>
+
+            <div class="stepper">
+                <div class="step fade-in" data-step="1">
+                    <div class="step__number">1</div>
+                    <div class="step__content">
+                        <h3 class="step__title">Autoconhecimento</h3>
+                        <p class="step__desc">Reflita sobre seus valores, talentos, paixões e o que te faz sentir realizado. Conheça seus pontos fortes e fracos.</p>
+                        <label class="step__check">
+                            <input type="checkbox" class="step__checkbox">
+                            <span class="step__checkmark"></span>
+                            <span>Concluído</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step fade-in" data-step="2">
+                    <div class="step__number">2</div>
+                    <div class="step__content">
+                        <h3 class="step__title">Definição de Metas</h3>
+                        <p class="step__desc">Estabeleça objetivos claros e mensuráveis para curto, médio e longo prazo. Use a metodologia SMART.</p>
+                        <label class="step__check">
+                            <input type="checkbox" class="step__checkbox">
+                            <span class="step__checkmark"></span>
+                            <span>Concluído</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step fade-in" data-step="3">
+                    <div class="step__number">3</div>
+                    <div class="step__content">
+                        <h3 class="step__title">Plano de Ação</h3>
+                        <p class="step__desc">Divida suas metas em tarefas concretas com prazos definidos. Crie um cronograma realista e comece hoje.</p>
+                        <label class="step__check">
+                            <input type="checkbox" class="step__checkbox">
+                            <span class="step__checkmark"></span>
+                            <span>Concluído</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step fade-in" data-step="4">
+                    <div class="step__number">4</div>
+                    <div class="step__content">
+                        <h3 class="step__title">Execução e Revisão</h3>
+                        <p class="step__desc">Coloque seu plano em prática, monitore seu progresso e ajuste a rota sempre que necessário.</p>
+                        <label class="step__check">
+                            <input type="checkbox" class="step__checkbox">
+                            <span class="step__checkmark"></span>
+                            <span>Concluído</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper__progress fade-in">
+                <div class="stepper__progress-bar">
+                    <div class="stepper__progress-fill" id="progressFill"></div>
+                </div>
+                <p class="stepper__progress-text" id="progressText">0 de 4 etapas concluídas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quadro de Sonhos -->
+    <section id="sonhos" class="sonhos">
+        <div class="section__container">
+            <h2 class="section__title fade-in">Quadro de Sonhos</h2>
+            <p class="section__desc fade-in">Registre seus objetivos e visualize o futuro que deseja construir.</p>
+
+            <div class="sonhos__form fade-in">
+                <input type="text" id="goalInput" class="sonhos__input" placeholder="Digite seu principal objetivo..." maxlength="200">
+                <button id="addGoalBtn" class="sonhos__btn">Adicionar ao Quadro</button>
+            </div>
+
+            <div class="sonhos__board" id="dreamBoard">
+                <!-- Goals will be added here dynamically -->
+            </div>
+
+            <p class="sonhos__empty" id="emptyMessage">Seu quadro está vazio. Comece adicionando seu primeiro sonho!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">Projeto de Vida &mdash; Construindo o futuro, um passo de cada vez.</p>
+            <p class="footer__copy">&copy; 2025 &middot; Feito com dedicação</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
